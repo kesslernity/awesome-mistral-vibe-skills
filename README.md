@@ -6,8 +6,7 @@
 
 > **<!-- n-skills:start -->137<!-- n-skills:end --> skills for Mistral Vibe, across <!-- n-categories:start -->29<!-- n-categories:end --> disciplines. Copy a folder, or point Vibe CLI at this one. Every skill is written to prepare a draft, not to approve one.**
 
-[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
-<!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-137-blue)](.agents/skills/)<!-- badge-skills:end -->
+[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-137-blue)](.agents/skills/)<!-- badge-skills:end -->
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
 
 Not affiliated with, or endorsed by, Mistral AI. The skills are plain Markdown in the Agent Skills format that Mistral Vibe reads, on the command line and in the web interface.
@@ -57,7 +56,7 @@ Each one was read from the loader's own source in Vibe CLI 2.5.0, not from docum
 
 **Discovery is one level deep.** It lists the children of a skills directory and looks for `<child>/SKILL.md`. It does not recurse. A tidy `skills/finance/invoice-exception-review/` hides the skill completely, and hides it silently. The 3.1.4 source reads the same way. Flat, or nothing.
 
-**The description cap is 1,024 characters, and there is nothing past it.** The schema declares `max_length=1024`. Exactly 1,024 passes; 1,025 fails validation and, in 2.5.0, the whole skill disappears. The cap is the same in 3.1.4, where the failure is recorded as a config issue. Discovery injects three fields per skill into the system prompt, the name, the description and the path. The description is the only one of the three that can say when to use the skill, and the body is not loaded until the `skill` tool calls it, so nothing below the front matter can rescue a description that never states its trigger. The tightest description here sits <!-- tightest-headroom:start -->28<!-- tightest-headroom:end --> characters short of the cap, in `<!-- tightest-skill:start -->knowledge-article-drafter<!-- tightest-skill:end -->`. `tools/verify.py` warns below 50.
+**The description cap is 1,024 characters, and there is nothing past it.** The schema declares `max_length=1024`. Exactly 1,024 passes; 1,025 fails validation and, in 2.5.0, the whole skill disappears. The cap is the same in 3.1.4, where the failure is recorded as a config issue. Discovery injects three fields per skill into the system prompt, the name, the description and the path. The description is the only one of the three that can say when to use the skill, and the body is not loaded until the `skill` tool calls it, so nothing below the front matter can rescue a description that never states its trigger. The tightest description here sits <!-- tightest-headroom:start -->28<!-- tightest-headroom:end --> characters short of the cap, in <!-- tightest-skill:start -->knowledge-article-drafter<!-- tightest-skill:end -->. `tools/verify.py` warns below 50.
 
 **A name that does not match its folder is a warning, not an error.** The skill still loads, under the name in the front matter. So the slash command is not the folder you are looking at, and the only sign is a log line.
 
