@@ -1,16 +1,20 @@
 # Awesome Mistral Vibe Skills
 
-**Two surfaces, one format.** Skills work in both Mistral Vibe surfaces, and they take the same shape: a folder with a `SKILL.md` in it. Vibe CLI reads that folder off your disk, from `.agents/skills/` or `~/.vibe/skills/`. The web interface takes the same skill under `Context` > `Skills`. Mistral's own documentation says the Skills in that interface "follow the open Agent Skills standard", which is the format every folder here is written in. Both routes are in Install below. One thing to check rather than assume: a skill whose body says to read `references/<file>.md` only works on a surface that kept those files, so open a skill that has a `references/` folder and confirm it came across before you rely on it.
-
-**What breaks first.** In Mistral Vibe CLI 2.5.0, a skill the loader cannot parse does not raise an error. The loader catches the exception, writes one line to a log file nobody is reading, and returns nothing. No message, no non-zero exit code, no skill. You find out when the agent quietly does not do the thing. Mistral's release notes say later versions report it: since 2.14.0 a toast when a `SKILL.md` fails to parse, and in 3.1.4 the `/skills` command lists the skills that failed to load, with their file and the reason. A skill nested one folder too deep is still skipped with nothing recorded in the 3.1.4 source. That is the reason this repository ships a checker next to the skills, and the reason the checker has its own test. On 23 November 2026 every skill here passed it against the real `SkillMetadata` of Vibe CLI 2.5.0 and of 3.1.4.
-
 > **<!-- n-skills:start -->137<!-- n-skills:end --> skills for Mistral Vibe, across <!-- n-categories:start -->29<!-- n-categories:end --> disciplines. Copy a folder, or point Vibe CLI at this one. Every skill is written to prepare a draft, not to approve one.**
 
-[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) [![check](https://github.com/kesslernity/awesome-mistral-vibe-skills/actions/workflows/check.yml/badge.svg)](https://github.com/kesslernity/awesome-mistral-vibe-skills/actions/workflows/check.yml)
 <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-137-blue)](.agents/skills/)<!-- badge-skills:end -->
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
 
 Not affiliated with, or endorsed by, Mistral AI. The skills are plain Markdown in the Agent Skills format that Mistral Vibe reads, on the command line and in the web interface.
+
+**Start here, free:** [AI Exit Drill, free sample](https://store.kesslernity.com/l/ai-exit-drill-sample?utm_source=github&utm_medium=readme&utm_campaign=awesome-mistral-vibe-skills&utm_content=first_screen_free): practise switching AI vendors before your contract is renewed.
+
+**Rolling Mistral Vibe out?** [When Not to Use AI](https://store.kesslernity.com/l/nusvz/WHENNOT26?utm_source=github&utm_medium=readme&utm_campaign=awesome-mistral-vibe-skills&utm_content=first_screen_paid) is the decision framework your teams need whichever model they run. Use code WHENNOT26 for 15% off until 31 December 2026: $24.65.
+
+**Same library on other platforms:** [Microsoft 365 Copilot, 137 skills](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=readme&utm_campaign=awesome-mistral-vibe-skills&utm_content=sibling_copilot) · [AWS Quick, 136 skills](https://github.com/kesslernity/awesome-aws-quick-skills?utm_source=github&utm_medium=readme&utm_campaign=awesome-mistral-vibe-skills&utm_content=sibling_aws)
+
+**Two surfaces, one format.** Skills work in both Mistral Vibe surfaces, and they take the same shape: a folder with a `SKILL.md` in it. Vibe CLI reads that folder off your disk, from `.agents/skills/` or `~/.vibe/skills/`. The web interface takes the same skill under `Context` > `Skills`. Mistral's own documentation says the Skills in that interface "follow the open Agent Skills standard", which is the format every folder here is written in. Both routes are in Install below. One thing to check rather than assume: a skill whose body says to read `references/<file>.md` only works on a surface that kept those files, so open a skill that has a `references/` folder and confirm it came across before you rely on it.
 
 ---
 
@@ -50,6 +54,8 @@ cd /tmp/amvs && python3 tools/verify.py DIR   # DIR is wherever you installed th
 `verify.py` lives in the clone, so run it from there. It takes the directory as an argument and needs nothing else from the repository.
 
 **In the web interface**, where you have no filesystem to point at: open `Context` > `Skills`. This README said on 21 September 2026 that `Import` takes a folder from this repository whole through `Upload skill folder`, or a single file through `Upload skill file`. Mistral's documentation, read on 23 November 2026, does not mention `Import`: it describes the `New Skill` form, with title, description and the SKILL.md body, and files or folders added alongside. Pasting the body alone loses the folder, so a skill whose body says to read `references/<file>.md` needs that file's text pasted into the body or attached to the conversation, or it will look for something that is not there. Check that either way, on any skill that ships a `references/` folder. The faster route for a skill you have already run by hand is to ask the assistant to turn that task into a skill, then edit what it writes.
+
+**What breaks first.** In Mistral Vibe CLI 2.5.0, a skill the loader cannot parse does not raise an error. The loader catches the exception, writes one line to a log file nobody is reading, and returns nothing. No message, no non-zero exit code, no skill. You find out when the agent quietly does not do the thing. Mistral's release notes say later versions report it: since 2.14.0 a toast when a `SKILL.md` fails to parse, and in 3.1.4 the `/skills` command lists the skills that failed to load, with their file and the reason. A skill nested one folder too deep is still skipped with nothing recorded in the 3.1.4 source. That is the reason this repository ships a checker next to the skills, and the reason the checker has its own test. On 23 November 2026 every skill here passed it against the real `SkillMetadata` of Vibe CLI 2.5.0 and of 3.1.4.
 
 ## Five things that will cost you an afternoon
 
